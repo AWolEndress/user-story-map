@@ -1,0 +1,19 @@
+# Secrets and local credentials
+.env
+secrets/
+.mcp.json
+*.local
+
+# Runtime artifacts
+node_modules/
+Dockerfile.*.local
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Never publish frozen snapshots or personal packages
+user-story-map-offline.html
+story-map-portable/
+story-map-portable.zip

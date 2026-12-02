@@ -1,0 +1,157 @@
+NETILION-PLANNING - CONTAINER-HOST UEBERGABE
+
+DNS-Name: netilion-planning-ehds.endress.com
+Adresse: https://netilion-planning-ehds.endress.com
+Die IT muss DNS-Aufloesung, TLS-Zertifikat und den Zielhost bereitstellen.
+Falls eine interne Domain erforderlich ist, STORY_MAP_FQDN auf den vollstaendigen
+von der IT bestaetigten Namen erweitern.
+Es wird kein eigener Server benoetigt. Ein Linux-Container reicht aus.
+Startwerte: maximal 1 CPU, 512 MB RAM; keine Datenbank, kein Daten-Volume.
+
+PERSOENLICHE ATLASSIAN-ANMELDUNG AB VERSION 0.2.0
+Die Container-Version verwendet OAuth 2.0 Authorization Code Flow pro Benutzer.
+Ohne Sitzung wird nur die Login-Oberflaeche geladen; /api/map liefert HTTP 401.
+Jira-Aufrufe verwenden ausschliesslich den Token des angemeldeten Benutzers.
+Jira filtert Issues/Boards nach dessen Berechtigungen. Keine gemeinsamen API-
+Tokens, kein JIRA_EMAIL und kein STORY_MAP_SHARED_ACCESS_APPROVED mehr verwenden.
+POST wird nur fuer den OAuth-Tokenaustausch und lokalen Logout verwendet.
+Alle Jira-REST-Operationen bleiben technisch auf allowlist-gepruefte GETs beschraenkt.
+Eine zusaetzliche Traefik-SSO-Middleware kann IT separat zur Gruppenbeschraenkung
+vorschalten, ist aber nicht die persoenliche Jira-Anmeldung.
+
+OAUTH-APP REGISTRIEREN (NOCH AUSSTEHEND)
+1. https://developer.atlassian.com/console/myapps/ oeffnen und eine OAuth 2.0
+   Integration erstellen, z.B. Netilion Planning. Eine App fuer alle Nutzer.
+2. Callback exakt registrieren:
+   https://netilion-planning-ehds.endress.com/auth/callback
+3. Jira-Lese-Scopes hinzufuegen: read:jira-work und read:sprint:jira-software.
+   Die Anwendung fordert zusaetzlich offline_access fuer rotierende Refresh-Tokens.
+4. Client-ID in env als ATLASSIAN_CLIENT_ID eintragen. Client-Secret ausschliesslich
+   direkt in die abgesicherte Secret-Datei schreiben; nicht im Chat/Quellcode.
+5. App-Sharing/Distribution fuer die Kollegen aktivieren; ggf. Organisations-
+   freigabe durch IT. Die Nutzer autorisieren eh-digitalsolutions.atlassian.net.
+6. Der echte Login kann erst nach diesen Schritten getestet werden.
+
+VON DER IT BENOTIGT
+1. Finale FQDN inkl. DNS und TLS ueber den vorhandenen Traefik entrypoint websecure.
+2. Push-Recht fuer den verwendeten Artifactory-Account auf wollert-art-repo.
+   Docker-Push wurde vom Registry-Endpunkt abgewiesen; siehe aktuellen Stand.
+   Zielarchitektur des Hosts (z.B. linux/amd64) ebenfalls bestaetigen.
+3. OAuth-App-Registrierung und ggf. organisatorische App-Freigabe.
+4. Sichere Ablage des OAuth-App-Secrets; keine persoenlichen Jira-API-Tokens.
+5. Ausgehendes HTTPS zu auth.atlassian.com und api.atlassian.com, Registry-Zugriff und
+   ggf. freigegebene Basisimage-Mirror-Adresse/Zertifikatskette.
+6. Klaerung der Dringlichkeit mit dem Fachbereich; kein Termin ist vorausgesetzt.
+
+KONFIGURATION
+docker-compose.yml enthaelt alle nicht geheimen Werte direkt, ohne ${...}-Ausdruecke.
+Die Datei env dient nur noch als Referenz. Ihre Werte ueberschreiben diese
+Compose-Datei nicht. Image/Domain/Client-ID bei Bedarf direkt in Compose aendern.
+Die Secret-Quelldatei ist ./secrets/atlassian_client_secret neben der Compose-Datei.
+Falls sie auf dem Host anders liegt, secrets.atlassian_client_secret.file direkt
+anpassen. Inhalt nur das App-Secret. Nicht in Git, Dockerfile, Chat oder Image aufnehmen.
+Bei Compose-Dateisecrets muessen die Host-Dateirechte dem Containerbenutzer
+UID/GID 1000 das Lesen erlauben; z.B. root:1000 und 0440 unter Linux. Ablage und
+Zugriff muessen durch IT abgesichert werden. Alternativ einen freigegebenen
+Secret-Store nach /run/secrets/atlassian_client_secret mounten.
+.mcp.json wird nicht ins Image kopiert und ist im Container nicht erforderlich.
+Die Docker-Build-Kontext-Allowlist enthaelt nur die Anwendungsdateien.
+Der containerinterne Port ist 8765. Es gibt bewusst kein ports:-Mapping.
+Traefik und die App nutzen das bereits vorhandene externe Docker-Netz proxy.
+Healthcheck /healthz prueft nur den Prozess, nicht Jira oder dessen Berechtigungen.
+
+FEHLER BEIM START / NICHT AUFGELOESTE VARIABLEN
+Die Hosting-Oberflaeche hat JIRA_URL als woertliches ${JIRA_URL:?...} uebergeben.
+Das aktuelle Log mit jira-auth.mjs bestaetigt bereits die neue OAuth-Version.
+Unter Edit die komplette gespeicherte Compose-Konfiguration durch die aktuelle
+docker-compose.yml ersetzen. Zusaetzliche Runtime-Variablen der Oberflaeche auf
+alte Eintraege pruefen und JIRA_EMAIL, JIRA_TOKEN, JIRA_TOKEN_FILE sowie
+STORY_MAP_SHARED_ACCESS_APPROVED entfernen. JIRA_URL muss exakt
+https://eh-digitalsolutions.atlassian.net sein, ohne ${...} oder Anfuehrungszeichen
+als Teil des Wertes. Secret-Datei/Mount beibehalten, nicht ueberschreiben.
+Speichern und Redeploy/Recreate ausfuehren. Ein Restart allein uebernimmt keine
+geaenderten Containerwerte. Alternativ auf dem Container-Host:
+docker compose config --quiet
+docker compose up -d --no-build --pull always --force-recreate netilion-planning
+Kein neuer Image-Build oder Push noetig, da nur Laufzeitwerte korrigiert werden.
+Alte SHARED_ACCESS-Fehler im Logverlauf stammen aus der vorherigen Imageversion;
+nach dem Redeploy nur neue Logzeilen zur Beurteilung heranziehen.
+
+LOKAL PRUEFEN UND IMAGE PUSHEN
+Aus dem Projektverzeichnis, nach Ersetzen der Platzhalter:
+
+Artifactory-Repository: https://artifacts.endress.com:443/artifactory/wollert-art-repo/
+Docker-Registry: artifacts.endress.com:443 (HTTPS)
+Deployment-Image: artifacts.endress.com:443/wollert-art-repo/netilion-planning:latest
+Versionsreferenz: artifacts.endress.com:443/wollert-art-repo/netilion-planning:0.2.0
+latest verweist aktuell auf die OAuth-Version 0.2.0. Weitere freigegebene Builds
+sollen ebenfalls als latest gepusht werden; feste Versionstags bleiben erhalten.
+Der Teil /artifactory/ aus der Repository-Webadresse gehoert nicht in den
+Docker-Image-Namen. Der konfigurierte Name setzt Repository-Pfadzugriff voraus.
+Der bisherige Push wurde wegen fehlender Upload-Berechtigung fuer
+wollert-art-repo abgewiesen. Mit `docker login artifacts.endress.com:443` erneut
+anmelden. Credentials wenn moeglich ueber den Docker Credential Helper speichern;
+kein Base64-`auth` manuell in config.json eintragen. Falls der Login funktioniert,
+Push wiederholen. Bei erneutem 401/403 muss IT Deploy/Write-Rechte geben oder den
+Push aus einer freigegebenen CI-Pipeline ausfuehren. Bei abweichendem Registry-
+Routing muss STORY_MAP_IMAGE angepasst werden.
+
+docker login artifacts.endress.com:443
+docker compose --env-file env config --quiet
+docker compose --env-file env build --pull netilion-planning
+docker compose --env-file env push netilion-planning
+
+Registry-Passwort/Token ausschliesslich direkt im Terminal bzw. ueber den
+freigegebenen Credential-Helper eingeben. Keine Geheimnisse in CLI-Argumenten.
+Mit dem Build erzeugte Plattform muss zum Host passen. Bei abweichender Plattform
+nach Ruecksprache docker buildx verwenden. Fuer freigegebene Releases das Image
+scannen und einen unveraenderlichen Tag/Digest verwenden; Basisimage nach
+IT-Richtlinie fixieren. Watchtower ist trotz Template-Unterstuetzung standard-
+maessig ausgeschaltet, bis automatische Updates freigegeben sind.
+
+AUF DEM CONTAINER-HOST
+docker-compose.yml, die ausgefuellte env-Datei und das sichere Secret benoetigt.
+Der Quellcode wird fuer den Image-Pull nicht benoetigt:
+
+docker compose --env-file env pull
+docker compose --env-file env up -d --no-build --pull always
+docker compose --env-file env ps
+docker compose --env-file env logs --tail=100 netilion-planning
+
+Compose verwendet pull_policy: always. Ein Deployment prueft dadurch den Tag
+in der Registry. Ein blosses Restart des bestehenden Containers laedt dagegen
+kein neues Image. In der Weboberflaeche Pull/Update und Recreate/Redeploy verwenden.
+
+ABNAHME
+Nicht angemeldeter Nutzer bekommt nur die Login-Seite, keine Jira-API-Daten.
+Zwei Benutzer mit unterschiedlichen Jira-Rechten sehen unterschiedliche Issues.
+Login-Callback, Sitzungsschutz, Refresh und Logout funktionieren hinter HTTPS.
+Die `.env`-/Secret-Dateien sind nicht ueber HTTP erreichbar.
+Open/Done, General und die zusammengelegten Lanes funktionieren wie lokal.
+Lokale Karten-/Goal-Positionen bleiben pro Browser; keine gemeinsame Planung-
+Datenbank und keine automatischen Jira-Schreibzugriffe.
+
+SITZUNGEN UND BETRIEBSGRENZEN
+Opaque Session-Cookies: HttpOnly, SameSite=Lax, Secure bei HTTPS. OAuth-State wird
+an die Browser-Sitzung gebunden und ist einmalig gueltig. Sitzungen bestehen
+maximal 8 Stunden, Login-States 10 Minuten. Access-/Refresh-Tokens bleiben nur im
+Prozessspeicher; Container-Neustart erfordert erneute Anmeldung. Ein Replica fuer
+den Start; mehrere Replicas benoetigen vorher einen gemeinsamen sicheren Session-
+Store. Localhost-Modus mit .mcp.json ist ausschliesslich fuer lokale Entwicklung.
+Keine Jira-Daten im Browser-Storage; lokale Layouts sind pro Sitzung getrennt.
+Keine gemeinsame Proxy-Cache-Ablage fuer authentifizierte Antworten.
+
+AKTUELLER STAND (2026-11-26)
+OAuth implementiert; drei Node-Tests fuer State/Replay, Benutzertrennung,
+Token-Refresh/Logout und Jira-Permission-Teilansichten erfolgreich.
+Image 0.2.0 linux/amd64 gebaut, nach Artifactory gepusht und per Pull verifiziert:
+artifacts.endress.com:443/wollert-art-repo/netilion-planning:0.2.0
+Digest: sha256:bd18c70b30e1d34cfebb1ee2e06f964d7005cea4f4d3f0f5606ac8f2b6fad1ad
+Container-Health, Login-Redirect und
+anonymer API-Zugriff getestet. Browser-Test fuer zwei simulierte Benutzer,
+Logout, Session-Ablauf und mobile Login-Oberflaeche erfolgreich.
+OAuth-App ist registriert und die Client-ID in env gesetzt. Echter Atlassian-
+Login und Firmen-SSO-/Jira-Rechte muessen noch mit echten Nutzern getestet werden.
+latest wurde auf ausdruecklichen Wunsch am 2026-11-26 auf 0.2.0 umgestellt,
+erfolgreich gepusht und per Pull mit obigem Digest verifiziert. Der Firmen-Host
+wurde von hier nicht neu deployed.

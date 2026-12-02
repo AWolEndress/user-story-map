@@ -1,0 +1,15 @@
+# Reference values only: docker-compose.yml now contains explicit non-secret values.
+# The hosting UI does not interpolate variables. Editing this file does not override Compose.
+STORY_MAP_IMAGE=artifacts.endress.com:443/wollert-art-repo/netilion-planning:latest
+STORY_MAP_FQDN=netilion-planning-ehds.endress.com
+JIRA_URL=https://eh-digitalsolutions.atlassian.net
+ATLASSIAN_CLIENT_ID=rw2P1QA9HIFkkUGwoGP5MtvakTKgVuA4
+ATLASSIAN_CLIENT_SECRET_FILE_PATH=./secrets/atlassian_client_secret
+ATLASSIAN_SCOPES=read:jira-work read:sprint:jira-software offline_access
+
+# Register https://netilion-planning-ehds.endress.com/auth/callback exactly.
+# If IT supplies a domain-qualified DNS name, change FQDN AND the callback there.
+# The app secret file must be readable by container UID/GID 1000. Never commit it.
+
+# IT template supports Watchtower; enable only with an agreed update policy.
+WATCHTOWER_ENABLED=false

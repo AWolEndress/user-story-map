@@ -1,0 +1,57 @@
+name: netilion-planning
+
+services:
+  netilion-planning:
+    image: artifacts.endress.com:443/wollert-art-repo/netilion-planning:latest
+    pull_policy: always
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    read_only: true
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    stop_grace_period: 15s
+    environment:
+      NODE_ENV: production
+      STORY_MAP_HOST: 0.0.0.0
+      STORY_MAP_PORT: "8765"
+      STORY_MAP_PUBLIC_URL: https://netilion-planning-ehds.endress.com
+      STORY_MAP_AUTH_MODE: oauth
+      JIRA_URL: https://eh-digitalsolutions.atlassian.net
+      JIRA_API_VERSION: "3"
+      ATLASSIAN_CLIENT_ID: rw2P1QA9HIFkkUGwoGP5MtvakTKgVuA4
+      ATLASSIAN_CLIENT_SECRET_FILE: /run/secrets/atlassian_client_secret
+      ATLASSIAN_SCOPES: read:jira-work read:sprint:jira-software offline_access
+    secrets:
+      - atlassian_client_secret
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.netilion-planning.rule=Host(`netilion-planning-ehds.endress.com`)"
+      - "traefik.http.routers.netilion-planning.entrypoints=websecure"
+      - "traefik.http.routers.netilion-planning.tls=true"
+      - "traefik.http.services.netilion-planning.loadbalancer.server.port=8765"
+      - "com.centurylinklabs.watchtower.enable=false"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+secrets:
+  atlassian_client_secret:
+    file: ./secrets/atlassian_client_secret
+
+networks:
+  proxy:
+    external: true

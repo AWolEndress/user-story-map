@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netilion | User story map</title>
+<style>
+:root{--ink:#202a29;--muted:#65716e;--line:#dce3df;--paper:#f5f7f5;--green:#176c55;--asset:#237b65;--shared:#aa6b19;--process:#3d6fab;--rail:210px;--column:264px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:14px 'Segoe UI',sans-serif;letter-spacing:0}button,input,select{font:inherit}button,a,input,select{outline-offset:3px}button{cursor:pointer}button:disabled{cursor:wait;opacity:.5}button{border:1px solid #c6d1cb;border-radius:4px;background:white;padding:8px 12px;color:var(--ink)}button:hover{background:#edf3ef}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#11543f}a{color:inherit}header{padding:24px 28px 18px;border-bottom:1px solid var(--line);background:white}.topline,.toolbar,.stats,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.topline{justify-content:space-between}.brand{font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0}h1{font-family:Georgia,serif;font-size:30px;font-weight:400;margin:6px 0 0}.toolbar{margin-top:22px}.toolbar input{width:260px;max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:4px}.toolbar label{display:flex;gap:6px;align-items:center}.toolbar label input{width:auto}.stats{margin-left:auto;color:var(--muted);font-size:12px}.status{padding:12px 28px;min-height:44px;background:#edf3ef;border-bottom:1px solid var(--line);line-height:1.5}.status.error{background:#fff0ec;color:#962e1e}.legend{padding:10px 28px;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;display:inline-block;background:var(--asset);margin-right:5px}.dot.shared{background:var(--shared)}.dot.process{background:var(--process)}.legend .right{margin-left:auto}.viewport{position:relative;overflow:auto;max-height:calc(100vh - 245px);min-height:300px;border-top:1px solid var(--line);background:white}.map{position:relative;width:max-content;min-width:100%}.row{display:grid;grid-template-columns:var(--rail) repeat(var(--columns),var(--column));width:max-content;min-width:100%}.backbone{position:sticky;top:0;z-index:5;background:white}.rail{position:sticky;left:0;z-index:3;background:#f1f5f2;padding:18px;border-right:1px solid var(--line)}.backbone .rail{z-index:6;display:flex;align-items:center;font-size:11px;text-transform:uppercase;font-weight:700;color:var(--muted)}.goal{padding:14px 16px;font-weight:700;border-left:1px solid white;color:white;background:var(--asset)}.goal.shared{background:var(--shared)}.goal.process{background:var(--process)}.epic-row{position:sticky;top:45px;z-index:4;background:white}.epic{padding:13px 15px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:134px}.epic a{font-size:11px;color:var(--muted);text-decoration:none}.epic h2{font-size:14px;line-height:1.35;margin:5px 0 10px;overflow-wrap:anywhere}.epic select{font-size:11px;padding:4px;max-width:100%;background:white;border:1px solid var(--line);border-radius:3px}.lane{border-bottom:1px solid var(--line)}.lane .rail{border-bottom:1px solid var(--line)}.lane h2{font-size:16px;margin:6px 0 9px;overflow-wrap:anywhere}.lane-tag{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--green)}.lane time{font-size:12px;color:var(--muted)}.goal-label{font-size:11px;color:var(--muted);display:block;margin-top:12px}.sprint-goal{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5;min-height:20px;margin-top:4px}.estimated{font-size:10px;display:block;margin-top:6px;color:#946019}.cell{padding:12px 10px;min-height:190px;background:linear-gradient(180deg,#fafcfb,white);border-right:1px solid var(--line);position:relative}.cell.over{background:#e2f2e9;box-shadow:inset 0 0 0 2px var(--green)}.card{display:block;position:relative;border:1px solid #d5dfd9;border-left:3px solid var(--asset);border-radius:5px;background:white;box-shadow:0 2px 3px #20352a08;padding:12px;margin-bottom:10px;text-decoration:none;cursor:grab;overflow-wrap:anywhere}.card.shared{border-left-color:var(--shared)}.card.process{border-left-color:var(--process)}.card:hover{border-color:#6b9581;box-shadow:0 3px 8px #20352a18}.card:active{cursor:grabbing}.card.blocked{background:#fff9f4;border-left-color:#c84a33}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}.card h3{font-size:13px;font-weight:600;line-height:1.5;margin:8px 0 12px}.card-bottom{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.points{margin-left:auto;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:2px 6px}.local{color:#946019}.empty-cell{font-size:11px;color:#9aa7a0;padding:16px 3px}.dependencies{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}.dependencies path{fill:none;stroke:#8b5a2a;stroke-width:1.7;stroke-dasharray:3 5;opacity:.75}.dependencies path.highlight{stroke:#b34127;stroke-width:2.5;opacity:1}.empty{padding:16px 28px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)}dialog{width:570px;max-width:calc(100% - 32px);border:1px solid var(--line);border-radius:8px;padding:24px;color:var(--ink)}dialog::backdrop{background:#142c2466}dialog h2{font-size:20px;margin-top:0}dialog p{line-height:1.6;color:var(--muted)}dialog label{display:block;margin:16px 0 6px;font-weight:600}dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}.help{font-size:12px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{padding:10px 28px;color:var(--muted);font-size:11px}@media(max-width:700px){:root{--rail:165px;--column:240px}header{padding:18px 16px}h1{font-size:25px}.toolbar{gap:9px}.toolbar input{width:100%}.stats{margin-left:0;width:100%}.status,.legend,.empty,footer{padding-left:16px;padding-right:16px}.viewport{max-height:65vh}.legend .right{margin-left:0}.rail{padding:12px}}
+.goal-name{position:sticky;left:calc(var(--rail) + 16px);display:inline-block}
+.team-name{display:block;font:600 10px 'Segoe UI',sans-serif;color:var(--muted);margin-bottom:5px}
+.goal.general{background:#626d48}.card.general{border-left-color:#626d48}
+.status-toggle{display:inline-flex;border:1px solid #c6d1cb;border-radius:4px;overflow:hidden;height:36px}.status-toggle button{border:0;border-radius:0;min-width:64px;padding:7px 12px}.status-toggle button+button{border-left:1px solid #c6d1cb}.status-toggle button[aria-pressed="true"]{background:var(--green);color:white}
+@media(min-width:769px){body{zoom:.75}.viewport{max-height:calc(133.333333vh - 245px)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><div><div class="brand">Netilion / Delivery planning</div><h1>User story map</h1></div><div class="topline"><button id="login" class="primary" hidden>Sign in with Atlassian</button><button id="logout" hidden>Sign out</button><button id="refresh" class="primary" disabled title="Refresh issues and sprints from Jira">&#8635; Refresh Jira</button></div></div>
+  <div id="toolbar" class="toolbar" hidden><input id="search" type="search" aria-label="Search issues" placeholder="Search title, key or assignee"><div id="status-toggle" class="status-toggle" role="group" aria-label="Work item status"><button type="button" data-mode="open" aria-pressed="true">Open</button><button type="button" data-mode="done" aria-pressed="false">Done</button></div><label><input id="show-links" type="checkbox" checked> Dependencies</label><button id="reset" title="Restore imported Jira sprint and epic assignments">&#8630; Reset layout</button><div class="stats" id="stats"></div></div>
+</header>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="legend" class="legend" hidden><span><i class="dot"></i>Asset Management</span><span><i class="dot shared"></i>Asset &amp; Process Management</span><span><i class="dot process"></i>Process Management</span><span class="right">&#8943; Dependency &nbsp; &#128680; Blocked &nbsp; <span class="local">&#9679; Local move</span></span></div>
+<div id="empty" class="empty" hidden>No work items available.</div>
+<main class="viewport" id="viewport" aria-label="User story map" hidden><div id="map" class="map"></div></main>
+<footer id="footer">Local planning only. Jira assignments are never changed.</footer>
+<dialog id="move-dialog"><form id="move-form"><h2 id="move-title">Move issue</h2><label for="move-epic">Epic</label><select id="move-epic"></select><label for="move-lane">Sprint</label><select id="move-lane"></select><div class="actions"><button type="button" id="close-move">Cancel</button><button class="primary">Move locally</button></div></form></dialog>
+<script>
+'use strict';
+const EPICS=['N2-1806','N2-1824','NMF-4252','NMF-4356','NMF-4357','NMF-4358','NMF-4359','NMF-4360','NMF-4361','N2-689','N2-1408','N2-1949'];
+const GOALS=['General','Asset Management','Asset & Process Management','Process Management'];
+const GOAL_ORDER_VERSION=2;
+const STORE_PREFIX='netilion-story-map-v1';
+let STORE=null,authState={authenticated:false,mode:'oauth',userKey:null},authEpoch=0,activeLoad=null;
+const $=id=>document.getElementById(id);
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const goalClass=index=>['general','asset','shared','process'][index];
+function migrateGoals(goals={},version=1){if(version>=GOAL_ORDER_VERSION)return goals;const order={0:1,1:2,2:3,3:0};return Object.fromEntries(Object.entries(goals).map(([key,index])=>[key,order[index]??index]));}
+const safeSite=value=>{try{const url=new URL(value);return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?url.origin+url.pathname.replace(/\/+$/,''):'';}catch{return '';}};
+let state={issues:[],epics:[],sprints:[],fields:[],jiraUrl:'',bridge:location.protocol==='http:'||location.protocol==='https:'?location.origin:'http://127.0.0.1:8765',placements:{},goals:{},goalOrderVersion:GOAL_ORDER_VERSION,updated:null};
+let lanes=[],dragged=null,dragUntil=0,moveKey=null,statusMode='open';
+function save(){if(!STORE)return;try{localStorage.setItem(STORE,JSON.stringify({placements:state.placements,goals:state.goals,goalOrderVersion:GOAL_ORDER_VERSION}));}catch{notice('Browser storage unavailable. Local layout changes will not persist.',true);}}
+function updateAuthUi(){const connected=authState.authenticated;$('login').hidden=connected||authState.mode!=='oauth';$('logout').hidden=!connected||authState.mode!=='oauth';$('refresh').disabled=!connected;$('toolbar').hidden=!connected;$('legend').hidden=!connected;$('viewport').hidden=!connected;$('empty').hidden=!connected||state.issues.length>0;}
+function clearUser(){authEpoch++;activeLoad?.abort();state.issues=[];state.epics=[];state.sprints=[];state.fields=[];state.jiraUrl='';state.updated=null;state.placements={};state.goals={};STORE=null;statusMode='open';$('search').value='';$('stats').textContent='';$('footer').textContent='Local planning only. Jira assignments are never changed.';authState={...authState,authenticated:false,userKey:null};$('map').replaceChildren();$('move-dialog').close();updateAuthUi();}
+function selectSession(session){if(session.userKey!==authState.userKey){clearUser();authState=session;STORE=STORE_PREFIX+':'+session.mode+':'+session.userKey;try{let saved=JSON.parse(localStorage.getItem(STORE));if(!saved&&session.mode==='local'){saved=JSON.parse(localStorage.getItem(STORE_PREFIX));localStorage.removeItem(STORE_PREFIX);}if(saved){state.placements=saved.placements||{};state.goals=migrateGoals(saved.goals||{},saved.goalOrderVersion||1);}}catch{}}authState=session;updateAuthUi();}
+function notice(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
+function fieldId(pattern){return (state.fields||[]).find(field=>pattern.test(field.name||''))?.id;}
+function values(value){return Array.isArray(value)?value:value==null?[]:[value];}
+function isDone(issue){return issue.statusCategory?issue.statusCategory==='done':/^(done|closed|resolved|completed)$/i.test(issue.status||'');}
+function normalizeIssue(raw){
+ const fields=raw.fields||raw;
+ const type=typeof fields.issuetype==='object'?fields.issuetype?.name:(fields.issuetype||raw.type||'');
+ if(!['story','user story','task'].includes(String(type).toLowerCase()))return null;
+ const epicField=fieldId(/^epic link$/i),sprintField=fieldId(/^sprint$/i),pointsField=fieldId(/^story points(?: estimate)?$/i),flagField=fieldId(/^flagged$/i);
+ const parent=[fields.parent?.key,raw.epicKey,fields[epicField]].find(key=>EPICS.includes(key));
+ if(!EPICS.includes(parent))return null;
+ const sprintValues=values(raw.sprints||fields[sprintField]);
+ const sprints=sprintValues.filter(sprint=>sprint&&typeof sprint==='object').map(sprint=>({...sprint,id:String(sprint.id)}));
+ const assignee=typeof fields.assignee==='string'?fields.assignee:fields.assignee?.displayName;
+ const flags=values(fields[flagField]??fields.flagged??raw.flagged);
+ const blocked=raw.blocked===true||fields.blocked===true||flags.some(flag=>flag===true||/impediment|blocked/i.test(typeof flag==='object'?flag?.value:String(flag)))||/blocked/i.test(fields.summary||raw.title||'');
+ const links=values(fields.issuelinks||raw.links).flatMap(link=>{
+  if(link.target)return [{target:link.target,label:link.label||'Dependency'}];
+  if(!/block|depend|requir/i.test([link.type?.name,link.type?.inward,link.type?.outward].join(' ')))return [];
+  return [{target:link.outwardIssue?.key||link.inwardIssue?.key,label:link.outwardIssue?link.type?.outward:link.type?.inward}];
+ }).filter(link=>link.target);
+ return {key:raw.key,title:fields.summary||raw.title||raw.key,type,epicKey:parent,assignee:assignee||'',points:fields[pointsField]??raw.points??null,blocked,status:fields.status?.name||raw.status||'',statusCategory:fields.status?.statusCategory?.key||raw.statusCategory||'',sprints,sprintId:raw.sprintId==null?null:String(raw.sprintId),links};
+}
+function validateData(data){
+ if(!data||!Array.isArray(data.issues))throw new Error('Expected a JSON object with an issues array.');
+ if(data.issues.some(issue=>!issue||typeof issue.key!=='string'))throw new Error('Every issue must have a Jira key.');
+}
+function ingest(data){
+ validateData(data);
+ const previousFields=state.fields;state.fields=Array.isArray(data.fields)?data.fields:[];
+ let issues;try{issues=data.issues.map(normalizeIssue).filter(Boolean);}catch(error){state.fields=previousFields;throw error;}
+ state.issues=[...new Map(issues.map(issue=>[issue.key,issue])).values()];
+ state.epics=values(data.epics).filter(epic=>EPICS.includes(epic.key)).map(epic=>({key:epic.key,title:epic.fields?.summary||epic.title||epic.key}));
+ state.sprints=[...new Map([...issues.flatMap(issue=>issue.sprints),...values(data.sprints)].filter(sprint=>sprint&&sprint.id!=null).map(sprint=>[String(sprint.id),{...sprint,id:String(sprint.id)}])).values()];
+ state.jiraUrl=safeSite(data.jiraUrl)||safeSite(state.jiraUrl);state.updated=Number.isFinite(Date.parse(data.updated))?data.updated:new Date().toISOString();
+ if(data.layout){state.placements=data.layout.placements||{};state.goals=migrateGoals(data.layout.goals||{},data.goalOrderVersion||1);state.goalOrderVersion=GOAL_ORDER_VERSION;}
+ save();render();notice(`Imported ${issues.length} stories and tasks from ${state.epics.length} epics. ${data.warning||''}`);
+}
+function buildLanes(){
+ const today=new Date(),date=sprint=>{const timestamp=Date.parse(sprint.startDate);return Number.isFinite(timestamp)?timestamp:Infinity;};
+ const series=sprint=>{const parts=(sprint.name||'').match(/^([^0-9]*)(\d+)/);return parts?{prefix:parts[1].replace(/[^a-z]/gi,'').toLowerCase(),number:Number(parts[2])}:null;};
+ const sameTeam=(first,second)=>(first.boardIds||[first.originBoardId]).some(board=>board!=null&&(second.boardIds||[second.originBoardId]).includes(board));
+ const refinement=state.sprints.filter(sprint=>(sprint.name||'').trim().toLowerCase()==='refinement backlog');
+ const mergedQueueNames=new Set(['increment 3 prep','stretch goal']);
+ const mergedQueue=state.sprints.filter(sprint=>mergedQueueNames.has((sprint.name||'').trim().toLowerCase()));
+ const active=state.sprints.filter(sprint=>sprint.state==='active');
+ const dayStart=new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime();
+ const groups=new Map();
+ if(active.length)groups.set('period:current',active);
+ for(const sprint of state.sprints.filter(sprint=>sprint.state==='future'&&date(sprint)>=dayStart&&!mergedQueueNames.has((sprint.name||'').trim().toLowerCase())&&(sprint.name||'').trim().toLowerCase()!=='refinement backlog')){
+  const next=series(sprint),current=active.find(item=>sameTeam(item,sprint)&&series(item)?.prefix===next?.prefix);
+  const offset=current&&next?next.number-series(current).number:0;
+  const key=offset>0?'period:next:'+offset:Number.isFinite(date(sprint))?'period:date:'+sprint.startDate.slice(0,10)+':'+(sprint.endDate||'').slice(0,10):null;
+  if(key){if(!groups.has(key))groups.set(key,[]);groups.get(key).push(sprint);}
+ }
+ const chosen=[...groups].map(([laneId,members])=>{
+  const dated=members.find(member=>member.startDate)||members[0];
+  return {laneId,members,sprintIds:members.map(member=>String(member.id)),name:members.map(member=>member.name).join(' / '),state:members.some(member=>member.state==='active')?'active':'future',startDate:dated.startDate,endDate:dated.endDate,goal:''};
+ }).sort((a,b)=>(a.state==='active'?0:1)-(b.state==='active'?0:1)||date(a)-date(b)||a.laneId.localeCompare(b.laneId,undefined,{numeric:true})).slice(0,4);
+ if(statusMode==='done')return [chosen.find(lane=>lane.state==='active')||{laneId:'period:current',name:'Current sprint',state:'active',goal:''},{laneId:'done:else',name:'else',goal:''}];
+ let start=new Date(today.getFullYear(),today.getMonth(),today.getDate());start.setDate(start.getDate()-((start.getDay()+6)%7));
+ while(chosen.length<4){
+  const index=chosen.length,previous=chosen[index-1];
+  if(previous?.endDate){start=new Date(previous.endDate);start.setDate(start.getDate()+1);}
+  const end=new Date(start);end.setDate(end.getDate()+13);
+  chosen.push({id:'estimated-'+index,laneId:'estimated:'+index,name:'Sprint',startDate:start.toISOString(),endDate:end.toISOString(),goal:'',estimated:true,state:index===0?'active':'future'});
+  start=new Date(end);start.setDate(start.getDate()+1);
+ }
+ if(refinement.length)chosen.push({laneId:'backlog',name:'Refinement Backlog / Backlog',members:[...refinement,{name:'Backlog'}],sprintIds:refinement.map(sprint=>String(sprint.id)),state:'backlog',goal:''});
+ else chosen.push({laneId:'backlog',name:'Backlog',goal:''});
+ if(mergedQueue.length)chosen.splice(chosen.length-1,0,{laneId:'queue:increment-3-prep-stretch-goal',name:'Increment 3 Prep / Stretch Goal',members:mergedQueue,sprintIds:mergedQueue.map(sprint=>String(sprint.id)),state:'future',goal:'',overflow:true});
+ return chosen;
+}
+function sourceLane(issue){
+ const rank=sprint=>sprint.state==='active'?0:sprint.state==='future'?1:2;
+ const sprint=[...issue.sprints].sort((a,b)=>rank(a)-rank(b)||(rank(a)===2?new Date(b.endDate||b.startDate||0)-new Date(a.endDate||a.startDate||0):new Date(a.startDate||'9999')-new Date(b.startDate||'9999')))[0];
+ const id=sprint?.id||issue.sprintId;return id?'sprint:'+id:'backlog';
+}
+function canonicalLane(lane){return lanes.find(item=>item.sprintIds?.some(id=>lane==='sprint:'+id))?.laneId||lane;}
+function placement(issue){const local=state.placements[issue.key],lane=canonicalLane(local?.lane||sourceLane(issue));return {epic:local?.epic||issue.epicKey,lane:statusMode==='done'&&lane!=='period:current'?'done:else':lane};}
+function goalIndex(key){const value=Number(state.goals[key]);return Number.isInteger(value)&&value>=0&&value<GOALS.length?value:['N2-689','N2-1408','N2-1949'].includes(key)?0:key.startsWith('N2-')?1:key==='NMF-4252'?2:3;}
+function orderedEpics(){return [...EPICS].sort((a,b)=>goalIndex(a)-goalIndex(b)||EPICS.indexOf(a)-EPICS.indexOf(b));}
+function issueUrl(key){const site=safeSite(state.jiraUrl);return site?`${site}/browse/${encodeURIComponent(key)}`:'';}
+function dateLabel(value){if(!value)return 'Date not set';const date=new Date(value);return isNaN(date)?'Date not set':date.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+function laneHeader(lane){
+ if(lane.laneId==='done:else')return '<span class="lane-tag">Other completed work</span><h2>else</h2>';
+ const team=sprint=>(sprint.boardIds||[sprint.originBoardId]).includes(376)?'Poseidon':(sprint.boardIds||[sprint.originBoardId]).includes(2087)?'Kizuna':'';
+ const members=lane.members||[{name:lane.name,goal:lane.goal}];
+ const label=lane.laneId==='backlog'?'Unscheduled':lane.overflow?'Other assigned sprint':lane.state==='active'?'Current sprint':'Upcoming sprint';
+ const dates=lane.laneId==='backlog'?'':`<time>${dateLabel(lane.startDate)}<br>${dateLabel(lane.endDate)}</time>${lane.estimated?'<span class="estimated">Estimated · 2 weeks</span>':''}`;
+ return `<span class="lane-tag">${label}</span>${members.map(member=>`<h2>${team(member)?`<small class="team-name">${team(member)}</small>`:''}${escapeHtml(member.name)}</h2>`).join('')}${dates}${lane.laneId==='backlog'?'':members.map(member=>`<span class="goal-label">${team(member)?team(member)+' · ':''}Sprint goal</span><div class="sprint-goal">${escapeHtml(member.goal||'')}</div>`).join('')}`;
+}
+function issueCard(issue){
+ const pos=placement(issue),url=issueUrl(issue.key),local=Boolean(state.placements[issue.key]);
+ return `<a class="card ${goalClass(goalIndex(pos.epic))} ${issue.blocked?'blocked':''}" data-key="${escapeHtml(issue.key)}" draggable="true" ${url?`href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"`:'tabindex="0" role="button"'} aria-label="${escapeHtml(issue.key+' '+issue.title)}" aria-keyshortcuts="m" title="${escapeHtml(issue.links.map(link=>link.label+' '+link.target).join('; ')||'Open in Jira; press M to move locally')}"><div class="card-top"><span>${escapeHtml(issue.key)}</span><span>${issue.blocked?'<span aria-label="Blocked">&#128680;</span> ':''}${escapeHtml(issue.type)}</span></div><h3>${escapeHtml(issue.title)}</h3><div class="card-bottom">${issue.assignee?`<span>${escapeHtml(issue.assignee)}</span>`:''}${issue.status?`<span>${escapeHtml(issue.status)}</span>`:''}${local?'<span class="local" title="Local planning change">&#9679;</span>':''}${issue.links.length?`<span title="${escapeHtml(issue.links.map(link=>link.label+' '+link.target).join('; '))}">&#8943; ${issue.links.length}</span>`:''}${issue.points!==null?`<span class="points" title="Story points">${escapeHtml(issue.points)} SP</span>`:''}</div></a>`;
+}
+function openLanes(available,issues){
+ const populated=new Set(issues.map(issue=>placement(issue).lane));
+ const today=new Date(),dayStart=new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime();
+ return available.filter(lane=>lane.state!=='closed'&&!(Date.parse(lane.endDate)<dayStart)&&(lane.laneId==='backlog'||populated.has(lane.laneId)));
+}
+function render(){
+ lanes=buildLanes();
+ const unrepresented=new Map();
+ if(statusMode!=='done')for(const issue of state.issues){const lane=placement(issue).lane;if(!lanes.some(item=>item.laneId===lane))unrepresented.set(lane,state.sprints.find(sprint=>'sprint:'+sprint.id===lane));}
+ if(unrepresented.size)lanes.splice(lanes.length-1,0,...[...unrepresented].map(([lane,sprint])=>({laneId:lane,name:sprint?.name||'Assigned sprint',state:sprint?.state,startDate:sprint?.startDate,endDate:sprint?.endDate,goal:sprint?.goal||'',overflow:true})));
+ const epics=orderedEpics(),query=$('search').value.toLowerCase(),matching=state.issues.filter(issue=>isDone(issue)===(statusMode==='done')&&[issue.key,issue.title,issue.assignee].join(' ').toLowerCase().includes(query));
+ const displayed=statusMode==='done'?lanes:openLanes(lanes,matching),displayedIds=new Set(displayed.map(lane=>lane.laneId));
+ const visible=matching.filter(issue=>displayedIds.has(placement(issue).lane));
+ $('status-toggle').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===statusMode)));
+ const backbone=GOALS.map((goal,index)=>{const count=epics.filter(key=>goalIndex(key)===index).length;return count?`<div class="goal ${goalClass(index)}" style="grid-column:span ${count}"><span class="goal-name">${escapeHtml(goal)}</span></div>`:'';}).join('');
+ $('map').style.setProperty('--columns',epics.length);
+ $('map').innerHTML=`<div class="row backbone"><div class="rail">Backbone goals</div>${backbone}</div><div class="row epic-row"><div class="rail">Epics <br><small>Goal placement: provisional until confirmed</small></div>${epics.map(key=>{const epic=state.epics.find(item=>item.key===key),url=issueUrl(key);return `<section class="epic">${url?`<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${key} &#8599;</a>`:`<span>${key}</span>`}<h2>${escapeHtml(epic?.title||'Awaiting Jira import')}</h2><select data-epic="${key}" aria-label="Backbone goal for ${key}">${GOALS.map((goal,index)=>`<option value="${index}" ${goalIndex(key)===index?'selected':''}>${escapeHtml(goal)}</option>`).join('')}</select></section>`;}).join('')}</div>${displayed.map(lane=>`<section class="row lane" aria-label="${escapeHtml(lane.name)}"><div class="rail">${laneHeader(lane)}</div>${epics.map(epic=>{const issues=visible.filter(issue=>{const pos=placement(issue);return pos.epic===epic&&pos.lane===lane.laneId;});return `<div class="cell" data-epic="${epic}" data-lane="${escapeHtml(lane.laneId)}" aria-label="${escapeHtml(epic+' / '+lane.name)}">${issues.map(issueCard).join('')||'<div class="empty-cell">No items</div>'}</div>`;}).join('')}</section>`).join('')}<svg class="dependencies" id="dependencies" aria-label="Issue dependency lines"></svg>`;
+ $('stats').textContent=`${visible.length} / ${state.issues.length} items · ${visible.filter(issue=>issue.blocked).length} blocked`;
+ $('empty').hidden=state.issues.length>0;
+ const local=Object.keys(state.placements).filter(key=>state.issues.some(issue=>issue.key===key)).length;
+ $('footer').textContent=`${state.updated?'Last import: '+new Date(state.updated).toLocaleString()+'. ':''}${local} local moves. Jira assignments are never changed. ${matching.length-visible.length?matching.length-visible.length+' open items in past sprints hidden.':''}`;
+ requestAnimationFrame(drawDependencies);
+}
+function drawDependencies(highlight){
+ const svg=$('dependencies');if(!svg)return;svg.replaceChildren();if(!$('show-links').checked)return;
+ const map=$('map'),origin=map.getBoundingClientRect(),scale=origin.width/map.offsetWidth||1;svg.setAttribute('width',map.offsetWidth);svg.setAttribute('height',map.offsetHeight);
+ const cards=new Map([...map.querySelectorAll('.card')].map(card=>[card.dataset.key,card]));const seen=new Set();
+ for(const issue of state.issues){for(const link of issue.links){const pair=[issue.key,link.target].sort().join(':');if(seen.has(pair))continue;seen.add(pair);const source=cards.get(issue.key),target=cards.get(link.target);if(!source||!target)continue;
+  const a=source.getBoundingClientRect(),b=target.getBoundingClientRect(),x1=(a.right-origin.left)/scale,y1=(a.top+a.height/2-origin.top)/scale,x2=(b.right-origin.left)/scale,y2=(b.top+b.height/2-origin.top)/scale,bend=Math.max(x1,x2)+18;
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',`M${x1},${y1} C${bend},${y1} ${bend},${y2} ${x2},${y2}`);if(highlight===issue.key||highlight===link.target)path.classList.add('highlight');const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=`${issue.key} ${link.label} ${link.target}`;path.append(title);svg.append(path);
+ }}
+}
+function moveIssue(key,epic,lane){
+ const issue=state.issues.find(item=>item.key===key);if(!issue||!EPICS.includes(epic)||!lanes.some(item=>item.laneId===lane))return;
+ if(statusMode==='done')lane=canonicalLane(state.placements[key]?.lane||sourceLane(issue));
+ if(epic===issue.epicKey&&lane===canonicalLane(sourceLane(issue)))delete state.placements[key];else state.placements[key]={epic,lane};
+ save();render();notice(`${key} moved locally. Jira has not been changed.`);
+}
+$('map').addEventListener('dragstart',event=>{const card=event.target.closest('.card');if(!card)return;dragged=card.dataset.key;event.dataTransfer.setData('text/plain',dragged);event.dataTransfer.effectAllowed='move';});
+$('map').addEventListener('dragover',event=>{const cell=event.target.closest('.cell');if(!cell||!dragged)return;event.preventDefault();event.dataTransfer.dropEffect='move';document.querySelectorAll('.over').forEach(item=>item.classList.remove('over'));cell.classList.add('over');});
+$('map').addEventListener('drop',event=>{const cell=event.target.closest('.cell');if(!cell||!dragged)return;event.preventDefault();moveIssue(dragged,cell.dataset.epic,cell.dataset.lane);dragged=null;dragUntil=Date.now()+400;});
+$('map').addEventListener('dragend',()=>{dragged=null;dragUntil=Date.now()+400;document.querySelectorAll('.over').forEach(item=>item.classList.remove('over'));});
+ $('map').addEventListener('click',event=>{const card=event.target.closest('.card');if(!card)return;if(Date.now()<dragUntil){event.preventDefault();return;}if(!card.href){event.preventDefault();notice('Jira issue link is unavailable in the current data.',true);}});
+$('map').addEventListener('change',event=>{if(event.target.matches('select[data-epic]')){state.goals[event.target.dataset.epic]=Number(event.target.value);save();render();}});
+$('map').addEventListener('pointerover',event=>{const card=event.target.closest('.card');if(card)drawDependencies(card.dataset.key);});
+$('map').addEventListener('pointerout',event=>{if(event.target.closest('.card'))drawDependencies();});
+function openMove(key){moveKey=key;const issue=state.issues.find(item=>item.key===key),pos=placement(issue);$('move-title').textContent='Move '+key;$('move-epic').innerHTML=EPICS.map(epic=>`<option ${epic===pos.epic?'selected':''}>${epic}</option>`).join('');$('move-lane').innerHTML=lanes.map(lane=>`<option value="${escapeHtml(lane.laneId)}" ${lane.laneId===pos.lane?'selected':''}>${escapeHtml(lane.name)}${lane.startDate?' · '+dateLabel(lane.startDate):''}</option>`).join('');$('move-dialog').showModal();}
+$('map').addEventListener('keydown',event=>{const card=event.target.closest('.card');if(card&&event.key.toLowerCase()==='m'){event.preventDefault();openMove(card.dataset.key);}});
+let touchStart=null;
+$('map').addEventListener('pointerdown',event=>{if(event.pointerType==='touch'){const card=event.target.closest('.card');touchStart=card?{key:card.dataset.key,x:event.clientX,y:event.clientY,time:Date.now()}:null;}});
+$('map').addEventListener('pointerup',event=>{if(touchStart&&Date.now()-touchStart.time>550&&Math.hypot(event.clientX-touchStart.x,event.clientY-touchStart.y)<12){event.preventDefault();dragUntil=Date.now()+500;openMove(touchStart.key);}touchStart=null;});
+$('close-move').onclick=()=>$('move-dialog').close();$('move-form').onsubmit=event=>{event.preventDefault();moveIssue(moveKey,$('move-epic').value,$('move-lane').value);$('move-dialog').close();};
+$('search').oninput=render;$('show-links').onchange=()=>drawDependencies();window.addEventListener('resize',()=>drawDependencies());
+$('status-toggle').onclick=event=>{const button=event.target.closest('button[data-mode]');if(button){statusMode=button.dataset.mode;render();}};
+$('reset').onclick=()=>{if(confirm('Discard local moves and restore Jira assignments?')){state.placements={};save();render();notice('Local moves cleared. Imported Jira assignments restored.');}};
+$('login').onclick=()=>{clearUser();location.assign(state.bridge+'/auth/login');};
+$('logout').onclick=async()=>{const oldStore=STORE;clearUser();try{if(oldStore)localStorage.removeItem(oldStore);const response=await fetch(state.bridge+'/auth/logout',{method:'POST',credentials:'same-origin',headers:{'X-Netilion-Request':'logout'},cache:'no-store'});if(!response.ok)throw new Error();notice('Signed out.');}catch{notice('Sign-out could not be confirmed. Close this browser session or start a new login.',true);}};
+async function refreshMap(){
+ const button=$('refresh'),startingEpoch=authEpoch;button.disabled=true;notice('Checking your Atlassian session…');
+ try{
+  const sessionResponse=await fetch(state.bridge+'/auth/session',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(25000)});
+  if(!sessionResponse.ok)throw new Error('Login service is unavailable.');
+  const session=await sessionResponse.json();if(startingEpoch!==authEpoch)return;
+  if(!session.authenticated){clearUser();authState=session;updateAuthUi();const login=new URLSearchParams(location.search).get('login');notice(login==='denied'?'Atlassian access was denied.':login==='failed'?'Login failed. Authorize the configured Jira site and try again.':'Sign in with Atlassian to load your Jira work items.',login==='failed');return;}
+  selectSession(session);button.disabled=true;const requestEpoch=authEpoch;activeLoad=new AbortController();
+  notice('Loading Jira work items with your permissions…');
+  const response=await fetch(state.bridge+'/api/map',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.any([activeLoad.signal,AbortSignal.timeout(120000)])});
+  const data=await response.json();if(requestEpoch!==authEpoch)return;
+  if(response.status===401){clearUser();notice('Your Atlassian session expired. Please sign in again.',true);return;}
+  if(!response.ok)throw new Error(data.error||`HTTP ${response.status}`);
+  if(data.authUserKey!==authState.userKey){clearUser();throw new Error('Your login changed. Refresh to load the current session.');}
+  ingest(data);updateAuthUi();
+ }catch(error){if(error.name!=='AbortError')notice('Refresh failed: '+error.message,true);}finally{activeLoad=null;button.disabled=!authState.authenticated;}
+}
+$('refresh').onclick=refreshMap;
+notice('Checking your Atlassian session…');
+refreshMap();
+</script>
+</body>
+</html>
